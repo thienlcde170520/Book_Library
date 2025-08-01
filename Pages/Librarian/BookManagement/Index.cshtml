@@ -1,0 +1,87 @@
+@page
+@model LibararyWebApplication.Pages.Librarian.BookManagement.IndexModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+
+    ViewData["Title"] = "Book Management";
+
+    Layout = "~/Pages/Shared/_LibbraLayout.cshtml";
+
+}
+
+<link href="/bootstrap/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="card shadow rounded-4">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">📚 Book Management</h4>
+            <a asp-page="Create" class="btn btn-light btn-sm">➕ Add Book</a>
+        </div>
+
+        <div class="card-body">
+            @if (Model.Book != null && Model.Book.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle">
+                        <thead class="table-secondary text-center">
+                            <tr>
+                                <th>Id</th>
+                                <th>Title</th>
+                                <th>Image</th>
+                                <th>Published Date</th>
+                                <th>Author</th>
+                                <th>Categories</th>
+                                <th>Total Copies</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Book)
+                            {
+                                <tr>
+                                    <td class="text-center">@item.Id</td>
+                                    <td>@item.Title</td>
+                                    <td class="text-center">
+                                        @if (!string.IsNullOrEmpty(item.ImageBase64))
+                                        {
+                                            <img src="@item.ImageBase64" alt="Book Cover" width="60" class="rounded shadow-sm" />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No image</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">@item.PublishedDate.ToString("yyyy-MM-dd")</td>
+                                    <td>@item.AuthorName</td>
+                                    <td>@string.Join(", ", item.categories.Select(c => c.Name))</td>
+                                    <td class="text-center">@item.TotalCopies</td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">✏️</a>
+                                            <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm"
+                                               onclick="return confirm('Are you sure you want to delete this book?');">🗑️</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">No books found in the system.</div>
+            }
+        </div>
+    </div>
+
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const errorMessage = @Html.Raw(Json.Serialize(TempData["ErrorMessage"]));
+        if (errorMessage && errorMessage.length > 0) {
+            alert(errorMessage);
+        }
+    });
+</script>

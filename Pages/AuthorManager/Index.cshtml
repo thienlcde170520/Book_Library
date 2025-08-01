@@ -1,0 +1,44 @@
+﻿@page
+@model LibararyWebApplication.Pages.AuthorManager.IndexModel
+@{
+
+    if (Model.Type == "Admin")
+    {
+        Layout = "~/Pages/Shared/_AdminLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Pages/Shared/_LibbraLayout.cshtml";
+    }
+}
+
+<h1>Author Manager</h1>
+
+<div class="mb-3">
+    <a asp-page="/AuthorManager/Create" class="btn btn-primary">Create New Author</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th style="width: 200px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var author in Model.Author)
+        {
+            <tr>
+                <td>@author.Id</td>
+                <td>@author.Name</td>
+                <td>
+                    <a asp-page="/AuthorManager/Edit" asp-route-id="@author.Id"
+                       class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-page="/AuthorManager/Delete" asp-route-id="@author.Id"
+                       class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

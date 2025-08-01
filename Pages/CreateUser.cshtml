@@ -1,0 +1,50 @@
+﻿@page
+@model LibararyWebApplication.Pages.CreateUserModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Create New User";
+}
+
+<h2 class="mt-4">Create New User</h2>
+
+<form method="post" class="mt-4">
+    <div class="form-group">
+        <label asp-for="NewUser.Username" class="form-label"></label>
+        <input asp-for="NewUser.Username" class="form-control" />
+        <span asp-validation-for="NewUser.Username" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="NewUser.Password" class="form-label"></label>
+        <input asp-for="NewUser.Password" class="form-control" type="password" />
+        <span asp-validation-for="NewUser.Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="NewUser.Email" class="form-label"></label>
+        <input asp-for="NewUser.Email" class="form-control" />
+        <span asp-validation-for="NewUser.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="NewUser.Role" class="form-label"></label>
+        <select asp-for="NewUser.Role" class="form-select">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+        </select>
+        <span asp-validation-for="NewUser.Role" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mt-3">
+        <input asp-for="NewUser.Active" class="form-check-input" />
+        <label asp-for="NewUser.Active" class="form-check-label">Active</label>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-4">Create</button>
+    <a asp-page="/UserAdmin" class="btn btn-secondary mt-4">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,28 @@
+﻿@page
+@model LibararyWebApplication.Pages.AuthorManager.EditModel
+@{
+    ViewData["Title"] = "Edit Author";
+
+    if (Model.Type == "Admin")
+    {
+        Layout = "~/Pages/Shared/_AdminLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Pages/Shared/_LibbraLayout.cshtml";
+    }
+}
+
+<h2>Edit Author</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Author.Id" />
+    <div class="mb-3">
+        <label asp-for="Author.Name" class="form-label"></label>
+        <input asp-for="Author.Name" class="form-control" />
+        <span asp-validation-for="Author.Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-page="./Index" class="btn btn-secondary">Cancel</a>
+</form>

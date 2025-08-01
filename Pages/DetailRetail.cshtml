@@ -1,0 +1,94 @@
+@page "/DetailRetail/{rentailId:int}"
+@model LibararyWebApplication.Pages.DetailRetailModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Rental Details";
+}
+
+<link href="/bootstrap/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="/TemplateLibraryHomePage/css/font-awesome.min.css" />
+<style>
+    .btn-outline-secondary {
+        min-width: 100px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline-secondary:hover {
+        background: #6c757d;
+        color: #fff;
+    }
+    .btn-custom-sameheight {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        font-size: 1.1rem;
+        padding-left: 24px;
+        padding-right: 24px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+</style>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-warning">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>📘 Rental Details #@Model.Detail?.RentalId</h4>
+        </div>
+        <div class="card-body">
+            @if (Model.Detail != null)
+            {
+                <dl class="row">
+                    <dt class="col-sm-3">📕 Title:</dt>
+                    <dd class="col-sm-9">@Model.Detail.Title</dd>
+
+                    <dt class="col-sm-3">🖼 Image:</dt>
+                    <dd class="col-sm-9">
+                        <img src="data:image/png;base64,@Model.Detail.ImageBase64" alt="Book Image" style="max-height: 200px;" />
+                    </dd>
+
+                    <dt class="col-sm-3">📅 Rental Date:</dt>
+                    <dd class="col-sm-9">@Model.Detail.RentailDate.ToString("dd/MM/yyyy")</dd>
+
+                    <dt class="col-sm-3">📦 Book Condition:</dt>
+                    <dd class="col-sm-9">@Model.Detail.BookCondition</dd>
+
+                    <dt class="col-sm-3">📌 Status:</dt>
+                    <dd class="col-sm-9">@Model.Detail.Status</dd>
+
+                    <dt class="col-sm-3">🔁 Number of Renewals:</dt>
+                    <dd class="col-sm-9">@Model.Detail.RenewCount</dd>
+
+                    <dt class="col-sm-3">📆 Final Return Date:</dt>
+                    <dd class="col-sm-9">@Model.Detail.DueDate.ToString("dd/MM/yyyy")</dd>
+                </dl>
+            }
+            else
+            {
+                <div class="alert alert-danger">Rental record not found.</div>
+            }
+        </div>
+        @if (Model.Detail != null)
+        {
+            <div class="card-footer mt-4 d-flex gap-3">
+                <form method="post" asp-page-handler="Renew" onsubmit="return confirm('Confirm book renewal?')">
+                    <input type="hidden" name="RentalId" value="@Model.Detail.RentalId" />
+                    <button type="submit" class="btn btn-warning btn-custom-sameheight">
+                        <i class="fa fa-refresh me-2"></i>Renew Book
+                    </button>
+                </form>
+                <a href="javascript:history.back()" class="btn btn-custom-sameheight text-white" style="background-color: #00cfff; border-color: #00cfff;">
+                    <i class="fa fa-arrow-left me-2"></i>Back
+                </a>
+            </div>
+        }
+    </div>
+</div>
